@@ -1,8 +1,19 @@
-# G-Sample-Framework-for-FEM-SCA-under-Trace-Attenuation-Scenario
+# G-Sample: Golden-Sample based Screaming Channel Attack
 
-This repository contains the official implementation of the paper **"G-Sample-Framework-for-FEM-SCA-under-Trace-Attenuation-Scenario"**, currently under review at **TCHES**.
+This repository contains the official implementation of the paper **"G-Sample: Golden-Sample based Screaming Channel Attack"**, currently under review at **TCHES**
 
-## Experimental Dataset
+## 1. Overview
+Screaming Channel Attacks (i.e., far-field EM side-channel attacks) pose a realistic threat to IoT edge devices. However, in real-world remote scenarios, captured traces are often severely degraded by RF interference, noise, and multipath fading.
+
+To combat this, we propose **G-Sample** (Golden-Sample), a novel attack framework that leverages **a single specific time sample point** per cryptographic operation instead of full trace fragments. Driven by ultra-lightweight neural networks, G-Sample significantly reduces profiling overhead and storage requirements while achieving state-of-the-art (SOTA) attack efficiency.
+
+### Key Performance vs. Baselines:
+- **-53.5%** Traces required for key recovery.
+- **-94.7%** Profiling data required.
+- **-57.0%** Training cost.
+- **-61.6%** Model storage size.
+
+## 2.Experimental Dataset
 
 Due to the significant size of side-channel traces, the datasets are hosted on an anonymous cloud storage. Both training and testing data are provided in a single unified link.
 
@@ -13,4 +24,21 @@ Due to the significant size of side-channel traces, the datasets are hosted on a
     *   `test_data/`: Attack traces used for evaluation.
 *   **Format:** Files are stored as `.npy`.
 *   **Total Size:** ~ 730 MB
+---
+
+## 3. Repository Structure
+```text
+.
+├── Model/                  # Pre-trained ultra-lightweight models (.h5)
+│   ├── GSample_1.h5        # Pre-trained G-Sample model (Mode 1)
+│   ├── cnn_110.h5          # Baseline CNN model (110 samples)
+│   ├── mlp_110.h5          # Baseline MLP model (110 samples)
+│   └── ...                 # Other baseline model weights
+├── G-Sample.py             # Main framework for G-Sample attack
+├── Baseline-CNN_110.py     # Baseline attack using CNN (110 samples)
+├── Baseline-CNN_400.py     # Baseline attack using CNN (400 samples)
+├── Baseline-DAR-NN_110.py  # Baseline attack using DAR-NN (110 samples)
+├── Baseline-MLP_110.py     # Baseline attack using MLP (110 samples)
+├── Test.py                 # Evaluation script for testing GE and SR
+└── README.md               # Documentation
 
